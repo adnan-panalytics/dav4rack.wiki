@@ -5,3 +5,6 @@ Make sure to @require 'dav4rack/interceptor'@ before using the Interceptor, it i
 
 2. I get the error: @uninitialized constant Pmp::Application::FileResource (NameError)@
 Make sure to @require 'dav4rack/file_resource'@ before using the FileResource, it is not loaded with the gem.
+
+h4. Rails Integration
+http://stackoverflow.com/questions/4009082/rails-3-http-extensions-webdav-and-rack-app-mounting
