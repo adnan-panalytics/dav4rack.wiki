@@ -33,7 +33,7 @@ Rack::Builder.new do
 
   map '/' do
     use Webdav::Interceptor, :mappings => {
-      WEBDAV_MOUNT_PATH + '/' => {
+      '/webdav/' => {
         :resource_class => CustomResource
       },
     }
