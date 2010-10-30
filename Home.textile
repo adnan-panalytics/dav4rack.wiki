@@ -44,7 +44,7 @@ Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions
 
 2. The @Resource#authenticate@ method, if present, is used for authentication
 
-<code><pre>
+<pre><code>
     class CustomResource < DAV4Rack::Resource
         def authenticate(user, pass)
           @user = request.env['warden'].authenticate :scope => :user
