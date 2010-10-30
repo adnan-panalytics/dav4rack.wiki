@@ -14,7 +14,7 @@ Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions
 
 1. Make sure the dav4rack handler is mounted below warden middleware. Example:
 
-```ruby
+<pre><code>
     Rack::Builder.new do
       use Rack::Session::Cookie, :secret => "replace this with some secret key"
 
@@ -40,11 +40,11 @@ Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions
         run SomeApp
       end
     end
-    ```
+</code></pre>
 
 2. The @Resource#authenticate@ method, if present, is used for authentication
 
-```ruby
+<code><pre>
     class CustomResource < DAV4Rack::Resource
         def authenticate(user, pass)
           @user = request.env['warden'].authenticate :scope => :user
@@ -57,5 +57,5 @@ Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions
           response.body = document.attachment.read
         end
     end
-    ```
+</code></pre>
 
