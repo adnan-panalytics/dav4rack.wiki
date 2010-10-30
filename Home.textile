@@ -25,17 +25,13 @@ Rack::Builder.new do
   
   map '/webdav/' do
     run DAV4Rack::Handler.new(
-      :root => '/home/somewhere',
-      :root_uri_path => '/home/somewhere',
-      :resource_class => CustomResource
+      :root => '/home/somewhere', :resource_class => CustomResource
     )
   end
 
   map '/' do
     use Webdav::Interceptor, :mappings => {
-      '/webdav/' => {
-        :resource_class => CustomResource
-      },
+      '/webdav/' => { :resource_class => CustomResource },
     }
     run SomeApp
   end
