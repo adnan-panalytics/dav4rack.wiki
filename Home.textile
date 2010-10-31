@@ -11,7 +11,7 @@ h4. Rails Integration
 Here is how to integrate dav4rack with [[Warden|http://github.com/hassox/warden/wiki/overview]] for authentication.  
 This is useful for example to serve per user files.
 Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions-webdav-and-rack-app-mounting]]  
-Minimal rails 3 app working in the above mentioned manner: http://github.com/clyfe/rails3-dav4rack-example
+Minimal rails 3 app working in the above mentioned manner: [[http://github.com/clyfe/rails3-dav4rack-example]]
 
 1. Make sure the dav4rack handler is mounted below warden middleware. Example:
 
