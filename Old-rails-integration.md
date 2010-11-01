@@ -1,4 +1,4 @@
-**This ideas are deprecated**
+**These ideas are deprecated**
 
 Here is how to integrate dav4rack with [[Warden|http://github.com/hassox/warden/wiki/overview]] for authentication.  
 This is useful for example to serve per user files.
