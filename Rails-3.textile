@@ -12,13 +12,13 @@ Run @bundle install@ to install it.
 
 h4. Fix Rails
 
-Monkey-patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs.
+Patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs in an initializer
 
 ```ruby
-# config/application.rb just below "Bundler.require"
-class ActionDispatch::Request
-  HTTP_METHODS = %w(get head put post delete options lock unlock propfind proppatch mkcol delete put copy move)
-  HTTP_METHOD_LOOKUP = HTTP_METHODS.inject({}) { |h, m| h[m] = h[m.upcase] = m.to_sym; h }
+# config/initializers/rails_webdav_patch.rb
+%w(propfind proppatch mkcol copy move lock unlock).each do |method|
+  ActionDispatch::Request::HTTP_METHODS << method.upcase
+  ActionDispatch::Request::HTTP_METHOD_LOOKUP[method.upcase] = method.to_sym
 end
 ```
 
