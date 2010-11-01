@@ -21,7 +21,8 @@ class ActionDispatch::Request
 end
 
 # mount handlers from within routs.rb just like you do with any rack app
-# make sure this is above "root :to => ..." if you use constraint to subdomain
+# make sure this is above "root :to => ..." if you use constraint to subdomain,
+# if not, you should mount " :at => '/somepath' "
 mount DAV4Rack::Handler.new(
     :root => Rails.root.to_s,
     :root_uri_path => '/',
