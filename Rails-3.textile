@@ -12,7 +12,7 @@ Run @bundle install@ to install it.
 
 h4. Fix Rails
 
-Monkey-patch Rails's HTPP method validation to allow WebDAV HTTP extension verbs.
+Monkey-patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs.
 
 ```ruby
 # config/application.rb just below "Bundler.require"
