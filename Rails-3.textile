@@ -26,7 +26,7 @@ h4. Load your resources
 
 Create a webdav initializer at @config/initializers/webdav.rb@.
 In this file you will load your custom resources (A resource is a class that implements DAV4Rack::Resource).
-For the time being we will just use the bundled @FileResource@ to serve files from our @Rails.root@ directory.
+For the time being we will just use the bundled @FileResource@ to serve files from our @Rails.root@ directory for ilustrative purpouses.
 
 ```ruby
 # config/initializers/webdav.rb
