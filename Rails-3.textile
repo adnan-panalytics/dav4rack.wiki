@@ -1,9 +1,8 @@
-
 h4. Rails Integration
 
-Minimal integration application at: [[http://github.com/clyfe/rails3-dav4rack-example]]
+Minimal integration application at: [[http://github.com/clyfe/rails3-dav4rack-example]] with a [[step by step tutorial|http://github.com/clyfe/rails3-dav4rack-example/wiki]]
 NOTE. People reported that for maximum compatibility webdav is to be mounted in the root '/' and run on port 80, so a subdomain is perfect in that regard. Also by using a subdomain we don't need a  DAV4Rack::Interceptor.
-The easyeast way to integrate with rails is:
+The easyeast way to integrate with rails is:1
 
 ```ruby
 # monkey patch method validation to allow webdav extension verbs
