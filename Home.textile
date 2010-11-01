@@ -8,51 +8,22 @@ Make sure to @require 'dav4rack/file_resource'@ before using the FileResource, i
 
 h4. Rails Integration
 
-Here is how to integrate dav4rack with [[Warden|http://github.com/hassox/warden/wiki/overview]] for authentication.  
-This is useful for example to serve per user files.
-Background: [[http://stackoverflow.com/questions/4009082/rails-3-http-extensions-webdav-and-rack-app-mounting]]  
-Minimal rails 3 app working in the above mentioned manner: [[http://github.com/clyfe/rails3-dav4rack-example]]
-
-1. Make sure the dav4rack handler is mounted below warden middleware. Example:
+The easyeast way to integrate with rails is:
 
 ```ruby
-Rack::Builder.new do
-  use Rack::Session::Cookie, :secret => "replace this with some secret key"
-
-  use Warden::Manager do |manager|
-    manager.default_strategies :password, :basic
-    manager.failure_app = BadAuthenticationEndsUpHere
-  end
-  
-  map '/webdav/' do
-    run DAV4Rack::Handler.new(
-      :root => '/home/somewhere', :resource_class => CustomResource
-    )
-  end
-
-  map '/' do
-    use Webdav::Interceptor, :mappings => {
-      '/webdav/' => { :resource_class => CustomResource },
-    }
-    run SomeApp
-  end
+# monkey patch method validation to allow webdav extension verbs
+# make sure to run this after rails loads, say in application.rb
+class ActionDispatch::Request
+    HTTP_METHODS = %w(get head put post delete options lock unlock propfind proppatch mkcol delete put copy move)
+    HTTP_METHOD_LOOKUP = HTTP_METHODS.inject({}) { |h, m| h[m] = h[m.upcase] = m.to_sym; h }
 end
-```
 
-2. The @Resource#authenticate@ method, if present, is used for authentication
-
-```ruby
-class CustomResource < DAV4Rack::Resource
-    def authenticate(user, pass)
-      @user = request.env['warden'].authenticate :scope => :user
-      @user.present?
-    end
-    ...
-    # we can use the user object to dinamically fetch files
-    def get # example, say User has many :documents
-      document = @user.documents.find(path)
-      response.body = document.attachment.read
-    end
-end
+# mount handlers from within routs.rb just like you do with any rack app
+# make sure this is above "root :to => ..." if you use constraint to subdomain
+mount DAV4Rack::Handler.new(
+    :root => Rails.root.to_s,
+    :root_uri_path => '/',
+    :resource_class => ::DAV4Rack::FileResource
+), :at => '/', :constraints => {:subdomain => "webdav"}
 ```
 
