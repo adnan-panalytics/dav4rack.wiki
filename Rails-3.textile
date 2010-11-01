@@ -58,7 +58,7 @@ HelloDav::Application.routes.draw do
 end
 ```
 
-Understand that mounting the handler on a path segment will limit the number of WebDAV clients that can talk to your handler successfully. You find a some hints on striving for compatibility at Milton's site: [[Server implementation requirements|http://milton.ettrema.com/compat/index.html]]. Understand that some of these issues are partially addressed by DAV4Rack::Interceptor, see [[this comment|http://github.com/chrisroberts/dav4rack/issues#issue/9]] .
+Understand that mounting the handler on a path segment will limit the number of WebDAV clients that can talk to your handler successfully. You find a some hints on striving for compatibility at Milton's site: [[Server implementation requirements|http://milton.ettrema.com/compat/index.html]]. Understand that some of these issues are partially addressed by DAV4Rack::Interceptor, see [[this comment|http://github.com/chrisroberts/dav4rack/issues#issue/9/comment/494293]] .
 
 We could also use @match@:
 
