@@ -35,7 +35,7 @@ require 'dav4rack/file_resource'
 
 h4. Mount your handlers
 
-Mount your dav4rack handlers in @routes.rb@. In this example we mount our hadler on the @webdav.domain.com@ subdomain. 
+Mount your dav4rack handlers in @routes.rb@. In this example we mount our handler on the @webdav.domain.com@ subdomain. 
 Note that @mount@ is a special case of @match@, it takes the parameters backwards and is not anchored by default (matches all paths that start with the given path, see [[http://inductor.induktiv.at/blog/2010/05/23/mount-rack-apps-in-rails-3/]]).
 
 ```ruby
