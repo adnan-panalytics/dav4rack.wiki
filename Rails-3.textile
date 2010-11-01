@@ -5,12 +5,12 @@ NOTE. People reported that for maximum compatibility (with all kinds of webdav c
 
 This is a step by step based on the [[sample application|http://github.com/clyfe/rails3-dav4rack-example]]
 
-h5. Install
+h4. Install
 
 Add dav4rack to your Gemfile @gem 'dav4rack'@  
 Run @bundle install@ to install it.  
 
-h5. Fix Rails
+h4. Fix Rails
 
 Monkey-patch Rails's HTPP method validation to allow WebDAV HTTP extension verbs.
 
@@ -22,8 +22,7 @@ class ActionDispatch::Request
 end
 ```
 
-
-h5. Load your resources
+h4. Load your resources
 
 Create an webdav in initializer at @config/initializers/webdav.rb@.
 In this file you will load your custom resources (A resource is a class that implements DAV4Rack::Resource).
@@ -34,8 +33,7 @@ For the time being we will just use the bundled @FileResource@ to serve files fr
 require 'dav4rack/file_resource'
 ```
 
-
-h5. Mount your handlers
+h4. Mount your handlers
 
 Mount your dav4rack handlers in @routes.rb@. In this example we mount our hadler on the @webdav.domain.com@ subdomain. 
 Note that @mount@ is a special case of @match@, it takes the parameters backwards and is not anchored by default (matches all paths that start with the given path, see [[http://inductor.induktiv.at/blog/2010/05/23/mount-rack-apps-in-rails-3/]]).
@@ -72,6 +70,5 @@ HelloDav::Application.routes.draw do
   ), :anchor => false
 end
 ```
-
 
 h5. :TBD Enable upstream paths with Interceptors
