@@ -9,6 +9,7 @@ Make sure to @require 'dav4rack/file_resource'@ before using the FileResource, i
 h4. Rails Integration
 
 Minimal integration application at: [[http://github.com/clyfe/rails3-dav4rack-example]]
+NOTE. People reported that for maximum compatibility webdav is to be mountetn in the root '/' and run on port 80, so a subdomain is perfect in that regard.
 The easyeast way to integrate with rails is:
 
 ```ruby
