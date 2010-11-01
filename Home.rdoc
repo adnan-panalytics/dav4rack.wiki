@@ -15,6 +15,8 @@ DAV4Rack is a framework for providing WebDAV via Rack allowing content authoring
 == Resources
 
 * [[FAQ]]
+* [[Rails 3]]
+* [[Rails 2]]
 * [[Custom Resource]]
 * [[Callback Examples]]
 * {Documentation}[http://chrisroberts.github.com/dav4rack]
