@@ -1,0 +1,19 @@
+h4. Servers
+
+[[rack_dav|https://github.com/georgi/rack_dav]] DAV4Rack's ancestor  
+[[railsdav|https://github.com/stueccles/railsdav]] Webdav for Rails up to Rails 2.1.1  
+[[Ruby WebDAV VFS|https://github.com/jessevdk/ruby-webdav-vfs]]  
+[[RDav|http://rdav.rubyforge.org/]]  
+[[Webrick WebDAV|http://rubygems.org/gems/webrick-webdav]]  
+
+h4. Clients
+
+[[Net::Dav|https://github.com/devrandom/net_dav]] client, Net::Dav library, in the style of Net::HTTP   
+http://davclient.rubyforge.org/
+
+h4. Useful
+
+[[http://www.redmine.org/issues/801]]  
+[[http://theexciter.com/articles/bingo.html]]  
+[[http://surrealtime.tumblr.com/dropbox_webdav]]  
+[[http://www.redmine.org/wiki/1/PluginWebDav]]  
