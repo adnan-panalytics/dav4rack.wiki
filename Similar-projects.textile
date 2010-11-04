@@ -9,7 +9,7 @@ h4. Servers
 h4. Clients
 
 [[Net::Dav|https://github.com/devrandom/net_dav]] client, Net::Dav library, in the style of Net::HTTP   
-http://davclient.rubyforge.org/
+[[http://davclient.rubyforge.org/]]
 
 h4. Useful
 
