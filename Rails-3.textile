@@ -1,8 +1,5 @@
 h3. Rails 3 Integration
 
-[[A basic example|Rails 3]]
-[[Advanced example|Rails 3]]
-
 h4. A basic example
 
 Minimal integration application at: [[http://github.com/clyfe/rails3-dav4rack-example]]
@@ -76,7 +73,9 @@ HelloDav::Application.routes.draw do
 end
 ```
 
-h5. :TBD Enable upstream paths with Interceptors
+h5. Enable upstream paths with Interceptors
+
+:TBD
 
 h4. Advanced example
 
