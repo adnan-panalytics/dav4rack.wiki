@@ -14,7 +14,8 @@ Run @bundle install@ to install it.
 
 h4. Fix Rails
 
-Patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs in an initializer
+Patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs in an initializer.  
+(In newer versions this might not be needed)  
 
 ```ruby
 # config/initializers/rails_webdav_patch.rb
