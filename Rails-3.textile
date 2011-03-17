@@ -12,10 +12,9 @@ h4. Install
 Add dav4rack to your Gemfile @gem 'dav4rack'@  
 Run @bundle install@ to install it.  
 
-h4. Fix Rails
-
+h4. Fix Rails < 3.0.2
+[[Issue here|https://rails.lighthouseapp.com/projects/8994/tickets/5895-allow-mounting-of-rack-apps-that-deal-with-http-extensions#ticket-5895-1]]
 Patch Rails's HTTP method validation to allow WebDAV HTTP extension verbs in an initializer.  
-(In newer versions this might not be needed)  
 
 ```ruby
 # config/initializers/rails_webdav_patch.rb
