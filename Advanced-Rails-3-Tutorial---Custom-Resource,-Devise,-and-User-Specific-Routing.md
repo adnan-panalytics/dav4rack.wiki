@@ -60,7 +60,7 @@ A somewhat common setup is to host user files within named subdirectories.  For 
 ...
 ```
 
-This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, then we can use it when compiling and limiting the resource path.  Our update resource files looks like:
+This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, then we can use it when compiling and limiting the resource path.  Our updated resource file looks like:
 
 ```ruby
 # app/model/my_resource.rb
