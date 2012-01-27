@@ -13,7 +13,18 @@ This will leave leave you with a Rails application that exposes the Rails root w
 Our first step is to create a custom resource for us to use.  Within your `app/models` directory, create a model for your WebDAV resources.  In this example, we'll call it `MyResource`:
 
 ```ruby
-# /app/models/my_resource.rb
+# app/models/my_resource.rb
 class MyResource < DAV4Rack::FileResource
 end
+```
+
+Next, we want to _use_ our new resource instead of the default Resource as were using in the Basic Rails 3 tutorial:
+
+```ruby
+# config/routes.rb
+mount DAV4Rack::Handler.new(
+   :root => Rails.root.to_s,
+   :root_uri_path => '/',
+   :resource_class => MyAppName::MyResource
+), :at => '/', :constraints => { :subdomain => "webdav" }
 ```
