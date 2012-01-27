@@ -1,0 +1,19 @@
+## Currently In Progress
+
+In this advanced tutorial, we'll setup a Rails 3.1.x site that exposes user specific subdirectories with authentication through Devise.
+
+# Beginning
+
+Please follow the basic Rails 3 setup tutorial first: https://github.com/chrisroberts/dav4rack/wiki/Rails-3
+
+This will leave leave you with a Rails application that exposes the Rails root with no authentication.
+
+# Custom Resource
+
+Our first step is to create a custom resource for us to use.  Within your `app/models` directory, create a model for your WebDAV resources.  In this example, we'll call it `MyResource`:
+
+```ruby
+# /app/models/my_resource.rb
+class MyResource < DAV4Rack::FileResource
+end
+```
