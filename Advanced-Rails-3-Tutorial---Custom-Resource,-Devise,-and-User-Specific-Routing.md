@@ -28,3 +28,5 @@ mount DAV4Rack::Handler.new(
    :resource_class => MyAppName::MyResource
 ), :at => '/', :constraints => { :subdomain => "webdav" }
 ```
+
+Notice we changed the `:resource_class` to our new resource.  If you start rails now (`rails s`) and goto `webdav.lvh.me:3000` in your WebDAV client, you should see your rails root directory.  Great!
