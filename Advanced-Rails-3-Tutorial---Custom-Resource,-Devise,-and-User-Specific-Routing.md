@@ -40,7 +40,7 @@ We override the authentication method and ask Devise about valid users:
 ...
 private
    def authenticate(username, password)
-      @authed ||= User.find_by_username(username).try(:valid_password?, password)
+     self.user = User.find_by_username(username).try(:valid_password?, password)
    end
 ```
 
@@ -64,25 +64,19 @@ A somewhat common setup is to host user files within named subdirectories.  For 
 ...
 ```
 
-This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, propagate that information to all children, then we can use it when creating the file path.  Our updated resource file looks like:
+This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's username as the WebDAV root, we can do this by overriding file root.  The use of the `user` variable here is on purpose as this variable implemented in the parent class and automatically propagated to child files and directories.  Our updated resource file looks like:
 
 ```ruby
 # app/model/my_resource.rb
 class MyResource < DAV4Rack::FileResource
-   attr_accessor :user_path
 
-   def file_path
-      File.join(root, user_path, path)
-   end
-
-   def children
-      super.map{ |kid| kid.user_path = self.user_path; kid }
+   def root
+      File.join(root, user.username)
    end
 
    private
       def authenticate(username, password)
-         self.user_path = username
-         @authed ||= User.find_by_username(username).try(:valid_password?, password)
+         self.user = User.find_by_username(username).try(:valid_password?, password)
       end
 end
 ```
