@@ -1,4 +1,5 @@
-## Currently In Progress
+
+## Currently In Progress... Not yet finished.
 
 In this advanced tutorial, we'll setup a Rails 3.1.x site that exposes user specific subdirectories with authentication through Devise.
 
@@ -29,4 +30,18 @@ mount DAV4Rack::Handler.new(
 ), :at => '/', :constraints => { :subdomain => "webdav" }
 ```
 
-Notice we changed the `:resource_class` to our new resource.  If you start rails now (`rails s`) and goto `webdav.lvh.me:3000` in your WebDAV client, you should see your rails root directory.  Great!
+Notice we changed the `:resource_class` to our new resource.  If you start rails now (`rails s`) and goto `webdav.lvh.me:3000` in your WebDAV client, you should see your rails root directory.  Great, we are now using our custom resource.  Let's customize it.
+
+# Authentication with Devise
+
+We can add authentication with Devise quite simply.  In this example, I'll work with the assumption that you're using Devise with usernames instead of email for its simplicity (http://railscasts.com/episodes/210-customizing-devise), but working with email should be fairly straight forward as well.
+
+We override the authentication method and ask Devise about valid users:
+
+```ruby
+# app/model/my_resource.rb
+...
+private
+   def authenticate(username, password)
+      @authed ||= User.find_by_username(username).try(:valid_password?, password)
+   end
