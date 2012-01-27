@@ -1,5 +1,3 @@
-## Currently In Progress... Not yet finished.
-
 In this advanced tutorial, we'll setup a Rails 3.1.x site that exposes user specific subdirectories with authentication through Devise.
 
 # Beginning
@@ -29,7 +27,7 @@ mount DAV4Rack::Handler.new(
 ), :at => '/', :constraints => { :subdomain => "webdav" }
 ```
 
-Notice we changed the `:resource_class` to our new resource.  If you start rails now (`rails s`) and goto `webdav.lvh.me:3000` in your WebDAV client, you should see your rails root directory.  Great, we are now using our custom resource.  Let's customize it.
+Notice we changed the `:resource_class` value to our new resource.  If you start rails now (`rails s`) and goto `webdav.lvh.me:3000` (*.lvh.me is a convenient CNAME of localhost, good for working with subdomains on your development machine) in your WebDAV client, you should see your rails root directory.  Great, we are now using our custom resource.  Let's customize it.
 
 # Authentication with Devise
 
@@ -66,20 +64,40 @@ A somewhat common setup is to host user files within named subdirectories.  For 
 ...
 ```
 
-This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, then we can use it when compiling and limiting the resource path.  Our updated resource file looks like:
+This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, propagate that information to all children, then we can use it when creating the file path.  Our updated resource file looks like:
 
 ```ruby
 # app/model/my_resource.rb
-...
-def file_path
-   File.join(root, username, path)
-end
+class MyResource < DAV4Rack::FileResource
+   attr_accessor :user_path
 
-private
-   def authenticate(username, password)
-      @username = username
-      @authed ||= User.find_by_username(username).try(:valid_password?, password)
+   def file_path
+      File.join(root, user_path, path)
    end
+
+   def children
+      super.map{ |kid| kid.user_path = self.user_path; kid }
+   end
+
+   private
+      def authenticate(username, password)
+         self.user_path = username
+         @authed ||= User.find_by_username(username).try(:valid_password?, password)
+      end
+end
 ```
 
-# Not quite done yet...
+Now that we're chroot the WebDAV client, we need to update our Rails routes with the proper root directory:
+
+```ruby
+# config/routes.rb
+mount DAV4Rack::Handler.new(
+   :root => "/path/to/root_dir/",
+   :root_uri_path => '/',
+   :resource_class => MyAppName::MyResource
+), :at => '/', :constraints => { :subdomain => "webdav" }
+```
+
+Voila!  Now, when you load up your WebDAV client, the root you are presented with should be `root_dir/username`, securely segregating your client specific folders.
+
+Thanks again to Chris for the great DAV4Rack!
