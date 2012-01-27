@@ -80,4 +80,4 @@ h5. Enable upstream paths with Interceptors
 
 h4. Advanced example
 
-:TBD
+* "Custom Resources, Authentication with Devise, and User Specific Subdomain Routing":https://github.com/chrisroberts/dav4rack/wiki/Advanced-Rails-3-Tutorial---Custom-Resource,-Devise,-and-User-Specific-Routing
