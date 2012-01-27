@@ -33,6 +33,8 @@ Notice we changed the `:resource_class` value to our new resource.  If you start
 
 We can add authentication with Devise quite simply.  In this example, I'll work with the assumption that you're using Devise with usernames instead of email for its simplicity (http://railscasts.com/episodes/210-customizing-devise), but working with email should be fairly straight forward as well.
 
+The use of the `user` variable here is on purpose as this variable implemented in the parent class and automatically propagated to child files and directories.  
+
 We override the authentication method and ask Devise about valid users:
 
 ```ruby
@@ -64,7 +66,7 @@ A somewhat common setup is to host user files within named subdirectories.  For 
 ...
 ```
 
-This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's username as the WebDAV root, we can do this by overriding file root.  The use of the `user` variable here is on purpose as this variable implemented in the parent class and automatically propagated to child files and directories.  Our updated resource file looks like:
+This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's username as the WebDAV root, we can do this by overriding file root. Our updated resource file looks like:
 
 ```ruby
 # app/model/my_resource.rb
