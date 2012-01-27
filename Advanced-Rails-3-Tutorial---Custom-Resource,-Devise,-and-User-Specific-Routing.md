@@ -46,6 +46,12 @@ private
    end
 ```
 
+Make sure you allow basic http authenciation through Devise:
+
+```ruby
+config.http_authenticatable = true
+```
+
 You should now be able to connect or be denied access to WebDAV depending on your username/password.
 
 # User Specific Routing and Subdirectories
