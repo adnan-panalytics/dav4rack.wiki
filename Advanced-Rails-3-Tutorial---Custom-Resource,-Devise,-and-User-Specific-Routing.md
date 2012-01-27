@@ -1,4 +1,3 @@
-
 ## Currently In Progress... Not yet finished.
 
 In this advanced tutorial, we'll setup a Rails 3.1.x site that exposes user specific subdirectories with authentication through Devise.
@@ -45,3 +44,36 @@ private
    def authenticate(username, password)
       @authed ||= User.find_by_username(username).try(:valid_password?, password)
    end
+```
+
+You should now be able to connect or be denied access to WebDAV depending on your username/password.
+
+# User Specific Routing and Subdirectories
+
+A somewhat common setup is to host user files within named subdirectories.  For example:
+
+```
++ root_dir
+|- username1
+|- username2
+|- username3
+...
+```
+
+This also allows for chroot jails for ssh and ftp as well.  So we want to expose this particular user's subdomain as the WebDAV root.  First, we store the username during our authentication, then we can use it when compiling and limiting the resource path.  Our update resource files looks like:
+
+```ruby
+# app/model/my_resource.rb
+...
+def file_path
+   File.join(root, username, path)
+end
+
+private
+   def authenticate(username, password)
+      @username = username
+      @authed ||= User.find_by_username(username).try(:valid_password?, password)
+   end
+```
+
+# Not quite done yet...
