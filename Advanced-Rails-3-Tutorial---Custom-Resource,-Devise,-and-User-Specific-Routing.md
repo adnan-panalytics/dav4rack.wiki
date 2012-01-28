@@ -83,7 +83,7 @@ class MyResource < DAV4Rack::FileResource
 end
 ```
 
-Now that we're chroot the WebDAV client, we need to update our Rails routes with the proper root directory:
+Now that we've chrooted the WebDAV client, we need to update our Rails routes with the proper root directory:
 
 ```ruby
 # config/routes.rb
@@ -97,3 +97,5 @@ mount DAV4Rack::Handler.new(
 Voila!  Now, when you load up your WebDAV client, the root you are presented with should be `root_dir/username`, securely segregating your client specific folders.
 
 Thanks again to Chris for the great DAV4Rack!
+
+Check out the sample app that has all of the above in a working Rails 3 app at: https://github.com/bryanrite/dav4rack-example-devise-subdirectories
