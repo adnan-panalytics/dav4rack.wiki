@@ -1,5 +1,7 @@
 In this advanced tutorial, we'll setup a Rails 3.1.x site that exposes user specific subdirectories with authentication through Devise.
 
+There is a working example of this tutorial at: https://github.com/bryanrite/dav4rack-example-devise-subdirectories
+
 # Beginning
 
 Please follow the basic Rails 3 setup tutorial first: https://github.com/chrisroberts/dav4rack/wiki/Rails-3
@@ -42,14 +44,9 @@ We override the authentication method and ask Devise about valid users:
 ...
 private
    def authenticate(username, password)
-     self.user = User.find_by_username(username).try(:valid_password?, password)
+     self.user = User.find_by_username(username)
+     user.try(:valid_password?, password)
    end
-```
-
-Make sure you allow basic http authenciation through Devise:
-
-```ruby
-config.http_authenticatable = true
 ```
 
 You should now be able to connect or be denied access to WebDAV depending on your username/password.
@@ -78,7 +75,8 @@ class MyResource < DAV4Rack::FileResource
 
    private
       def authenticate(username, password)
-         self.user = User.find_by_username(username).try(:valid_password?, password)
+         self.user = User.find_by_username(username)
+         user.try(:valid_password?, password)
       end
 end
 ```
