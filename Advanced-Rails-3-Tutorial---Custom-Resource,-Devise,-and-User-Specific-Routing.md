@@ -73,7 +73,7 @@ This also allows for chroot jails for ssh and ftp as well.  So we want to expose
 class MyResource < DAV4Rack::FileResource
 
    def root
-      File.join(option[:root].to_s, user.username)
+      File.join(options[:root].to_s, user.username)
    end
 
    private
