@@ -4,7 +4,9 @@ There is a working example of this tutorial at: https://github.com/bryanrite/dav
 
 # Beginning
 
-Please follow the basic Rails 3 setup tutorial first: https://github.com/chrisroberts/dav4rack/wiki/Rails-3
+This is a step by step walkthrough based on this: [sample app](https://github.com/bryanrite/dav4rack-example-devise-subdirectories).
+
+To start, please follow the basic Rails 3 setup tutorial: https://github.com/chrisroberts/dav4rack/wiki/Rails-3
 
 This will leave leave you with a Rails application that exposes the Rails root with no authentication.
 
