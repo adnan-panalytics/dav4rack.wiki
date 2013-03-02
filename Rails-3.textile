@@ -36,6 +36,13 @@ For the time being we will just use the bundled @FileResource@ to serve files fr
 require 'dav4rack/file_resource'
 ```
 
+For dav4rack-0.3.0, Rails 3.2.11 and ruby-1.9.3 and I found you need to require 
+
+```ruby
+# config/initializers/webdav.rb
+require 'dav4rack/resources/file_resource'
+```
+
 h4. Mount your handlers
 
 Mount your dav4rack handlers in @routes.rb@. In this example we mount our handler on the @webdav.domain.com@ subdomain. 
